@@ -1,0 +1,90 @@
+pile=0 seat=2 phase=normal play 3S
+pile=0 seat=3 phase=normal pass
+pile=0 seat=0 phase=normal play 6D
+pile=0 seat=1 phase=normal play 7H
+pile=0 seat=2 phase=normal play 8C
+pile=0 seat=0 phase=normal play 2D
+pile=0 seat=1 phase=bomb_response decline_bomb
+pile=0 seat=2 phase=bomb_response decline_bomb
+pile=0 seat=3 phase=bomb_response decline_bomb
+pile=0 seat=1 phase=normal pass
+pile=0 seat=2 phase=normal pass
+pile=0 seat=0 phase=normal pile_cleared
+pile=1 seat=0 phase=normal play 8H 9D 10D JD
+pile=1 seat=1 phase=normal pass
+pile=1 seat=2 phase=normal play JH QC KD AC
+pile=1 seat=3 phase=normal pass
+pile=1 seat=0 phase=normal pass
+pile=1 seat=2 phase=normal pile_cleared
+pile=2 seat=2 phase=normal play 2C
+pile=2 seat=3 phase=bomb_response decline_bomb
+pile=2 seat=0 phase=bomb_response decline_bomb
+pile=2 seat=1 phase=bomb_response decline_bomb
+pile=2 seat=3 phase=normal play 2H
+pile=2 seat=0 phase=bomb_response decline_bomb
+pile=2 seat=1 phase=bomb_response decline_bomb
+pile=2 seat=2 phase=bomb_response decline_bomb
+pile=2 seat=0 phase=normal pass
+pile=2 seat=1 phase=normal pass
+pile=2 seat=2 phase=normal pass
+pile=2 seat=3 phase=normal pile_cleared
+pile=3 seat=3 phase=normal play AS
+pile=3 seat=0 phase=normal play AD
+pile=3 seat=1 phase=normal pass
+pile=3 seat=2 phase=normal pass
+pile=3 seat=3 phase=normal pass
+pile=3 seat=0 phase=normal pile_cleared
+pile=4 seat=0 phase=normal play 3C 3D 3H
+pile=4 seat=1 phase=normal pass
+pile=4 seat=2 phase=normal pass
+pile=4 seat=3 phase=normal pass
+pile=4 seat=0 phase=normal pile_cleared
+pile=5 seat=0 phase=normal play KS KC
+pile=5 seat=1 phase=normal pass
+pile=5 seat=2 phase=normal pass
+pile=5 seat=3 phase=normal pass
+pile=5 seat=0 phase=normal pile_cleared
+pile=6 seat=0 phase=normal play 10H
+pile=6 seat=0 phase=normal finish
+pile=6 seat=1 phase=normal pass
+pile=6 seat=2 phase=normal play QD
+pile=6 seat=3 phase=normal pass
+pile=6 seat=2 phase=normal pile_cleared
+pile=7 seat=2 phase=normal play 5C
+pile=7 seat=3 phase=normal play 8D
+pile=7 seat=1 phase=normal play 9H
+pile=7 seat=2 phase=normal play 2S
+pile=7 seat=3 phase=bomb_response decline_bomb
+pile=7 seat=1 phase=bomb_response decline_bomb
+pile=7 seat=3 phase=normal pass
+pile=7 seat=1 phase=normal pass
+pile=7 seat=2 phase=normal pile_cleared
+pile=8 seat=2 phase=normal play 4D
+pile=8 seat=3 phase=normal play AH
+pile=8 seat=1 phase=normal pass
+pile=8 seat=2 phase=normal pass
+pile=8 seat=3 phase=normal pile_cleared
+pile=9 seat=3 phase=normal play 4S
+pile=9 seat=1 phase=normal play 6S
+pile=9 seat=2 phase=normal play 7C
+pile=9 seat=3 phase=normal play JC
+pile=9 seat=1 phase=normal play KH
+pile=9 seat=2 phase=normal pass
+pile=9 seat=3 phase=normal pass
+pile=9 seat=1 phase=normal pile_cleared
+pile=10 seat=1 phase=normal play 5D 6C 7D 8S 9S 10C
+pile=10 seat=2 phase=normal pass
+pile=10 seat=3 phase=normal pass
+pile=10 seat=1 phase=normal pile_cleared
+pile=11 seat=1 phase=normal play 10S
+pile=11 seat=2 phase=normal play QS
+pile=11 seat=2 phase=normal finish
+pile=11 seat=3 phase=normal pass
+pile=11 seat=1 phase=normal play QH
+pile=11 seat=1 phase=normal pile_cleared
+pile=12 seat=1 phase=normal play 6H
+pile=12 seat=1 phase=normal finish
+pile=12 seat=3 phase=terminal game_over
+Finish order (first out to loser): (0, 2, 1, 3)
+Payoffs by seat: (1.0, 1.0, 1.0, -3.0)
+Decisions: 71; plays: 31; passes: 29; bomb declines: 11

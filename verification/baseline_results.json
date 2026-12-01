@@ -1,0 +1,269 @@
+{
+  "elapsed_seconds": 42.533,
+  "reports": [
+    {
+      "seed": 42,
+      "num_players": 2,
+      "cards_per_player": 13,
+      "games": 1000,
+      "rotate_seats": true,
+      "mean_decisions": 21.266,
+      "agents": [
+        {
+          "label": "heuristic_0",
+          "games": 1000,
+          "first_place_rate": 0.84,
+          "avoid_last_rate": 0.84,
+          "mean_placement": 1.16,
+          "mean_payoff": 0.68,
+          "placement_counts": [
+            840,
+            160
+          ]
+        },
+        {
+          "label": "random_1",
+          "games": 1000,
+          "first_place_rate": 0.16,
+          "avoid_last_rate": 0.16000000000000003,
+          "mean_placement": 1.84,
+          "mean_payoff": -0.68,
+          "placement_counts": [
+            160,
+            840
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "num_players": 3,
+      "cards_per_player": 13,
+      "games": 1000,
+      "rotate_seats": true,
+      "mean_decisions": 50.061,
+      "agents": [
+        {
+          "label": "heuristic_0",
+          "games": 1000,
+          "first_place_rate": 0.685,
+          "avoid_last_rate": 0.886,
+          "mean_placement": 1.429,
+          "mean_payoff": 0.658,
+          "placement_counts": [
+            685,
+            201,
+            114
+          ]
+        },
+        {
+          "label": "random_1",
+          "games": 1000,
+          "first_place_rate": 0.163,
+          "avoid_last_rate": 0.5569999999999999,
+          "mean_placement": 2.28,
+          "mean_payoff": -0.329,
+          "placement_counts": [
+            163,
+            394,
+            443
+          ]
+        },
+        {
+          "label": "random_2",
+          "games": 1000,
+          "first_place_rate": 0.152,
+          "avoid_last_rate": 0.5569999999999999,
+          "mean_placement": 2.291,
+          "mean_payoff": -0.329,
+          "placement_counts": [
+            152,
+            405,
+            443
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "num_players": 3,
+      "cards_per_player": 17,
+      "games": 1000,
+      "rotate_seats": true,
+      "mean_decisions": 58.406,
+      "agents": [
+        {
+          "label": "heuristic_0",
+          "games": 1000,
+          "first_place_rate": 0.687,
+          "avoid_last_rate": 0.88,
+          "mean_placement": 1.433,
+          "mean_payoff": 0.64,
+          "placement_counts": [
+            687,
+            193,
+            120
+          ]
+        },
+        {
+          "label": "random_1",
+          "games": 1000,
+          "first_place_rate": 0.143,
+          "avoid_last_rate": 0.5700000000000001,
+          "mean_placement": 2.287,
+          "mean_payoff": -0.29,
+          "placement_counts": [
+            143,
+            427,
+            430
+          ]
+        },
+        {
+          "label": "random_2",
+          "games": 1000,
+          "first_place_rate": 0.17,
+          "avoid_last_rate": 0.55,
+          "mean_placement": 2.28,
+          "mean_payoff": -0.35,
+          "placement_counts": [
+            170,
+            380,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "num_players": 4,
+      "cards_per_player": 13,
+      "games": 1000,
+      "rotate_seats": true,
+      "mean_decisions": 83.996,
+      "agents": [
+        {
+          "label": "heuristic_0",
+          "games": 1000,
+          "first_place_rate": 0.591,
+          "avoid_last_rate": 0.916,
+          "mean_placement": 1.689,
+          "mean_payoff": 0.664,
+          "placement_counts": [
+            591,
+            213,
+            112,
+            84
+          ]
+        },
+        {
+          "label": "random_1",
+          "games": 1000,
+          "first_place_rate": 0.145,
+          "avoid_last_rate": 0.7070000000000001,
+          "mean_placement": 2.712,
+          "mean_payoff": -0.172,
+          "placement_counts": [
+            145,
+            291,
+            271,
+            293
+          ]
+        },
+        {
+          "label": "random_2",
+          "games": 1000,
+          "first_place_rate": 0.13,
+          "avoid_last_rate": 0.694,
+          "mean_placement": 2.787,
+          "mean_payoff": -0.224,
+          "placement_counts": [
+            130,
+            259,
+            305,
+            306
+          ]
+        },
+        {
+          "label": "random_3",
+          "games": 1000,
+          "first_place_rate": 0.134,
+          "avoid_last_rate": 0.683,
+          "mean_placement": 2.812,
+          "mean_payoff": -0.268,
+          "placement_counts": [
+            134,
+            237,
+            312,
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "num_players": 4,
+      "cards_per_player": 13,
+      "games": 1000,
+      "rotate_seats": true,
+      "mean_decisions": 92.303,
+      "agents": [
+        {
+          "label": "random_0",
+          "games": 1000,
+          "first_place_rate": 0.261,
+          "avoid_last_rate": 0.763,
+          "mean_placement": 2.46,
+          "mean_payoff": 0.052,
+          "placement_counts": [
+            261,
+            255,
+            247,
+            237
+          ]
+        },
+        {
+          "label": "random_1",
+          "games": 1000,
+          "first_place_rate": 0.258,
+          "avoid_last_rate": 0.737,
+          "mean_placement": 2.518,
+          "mean_payoff": -0.052,
+          "placement_counts": [
+            258,
+            229,
+            250,
+            263
+          ]
+        },
+        {
+          "label": "random_2",
+          "games": 1000,
+          "first_place_rate": 0.23,
+          "avoid_last_rate": 0.74,
+          "mean_placement": 2.564,
+          "mean_payoff": -0.04,
+          "placement_counts": [
+            230,
+            236,
+            274,
+            260
+          ]
+        },
+        {
+          "label": "random_3",
+          "games": 1000,
+          "first_place_rate": 0.251,
+          "avoid_last_rate": 0.76,
+          "mean_placement": 2.458,
+          "mean_payoff": 0.04,
+          "placement_counts": [
+            251,
+            280,
+            229,
+            240
+          ]
+        }
+      ]
+    }
+  ]
+}

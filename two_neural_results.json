@@ -1,0 +1,69 @@
+{
+  "seed": 19989,
+  "num_players": 4,
+  "cards_per_player": 13,
+  "games": 1000,
+  "rotate_seats": true,
+  "mean_decisions": 68.853,
+  "agents": [
+    {
+      "label": "neural_0",
+      "games": 1000,
+      "first_place_rate": 0.247,
+      "avoid_last_rate": 0.8,
+      "mean_placement": 2.411,
+      "mean_payoff": 0.2,
+      "placement_counts": [
+        247,
+        295,
+        258,
+        200
+      ]
+    },
+    {
+      "label": "heuristic_1",
+      "games": 1000,
+      "first_place_rate": 0.296,
+      "avoid_last_rate": 0.783,
+      "mean_placement": 2.364,
+      "mean_payoff": 0.132,
+      "placement_counts": [
+        296,
+        261,
+        226,
+        217
+      ]
+    },
+    {
+      "label": "heuristic_2",
+      "games": 1000,
+      "first_place_rate": 0.242,
+      "avoid_last_rate": 0.723,
+      "mean_placement": 2.556,
+      "mean_payoff": -0.108,
+      "placement_counts": [
+        242,
+        237,
+        244,
+        277
+      ]
+    },
+    {
+      "label": "heuristic_3",
+      "games": 1000,
+      "first_place_rate": 0.215,
+      "avoid_last_rate": 0.694,
+      "mean_placement": 2.669,
+      "mean_payoff": -0.224,
+      "placement_counts": [
+        215,
+        207,
+        272,
+        306
+      ]
+    }
+  ],
+  "checkpoint": "runs\\mc_seed42\\latest.pt",
+  "training_episodes": 10000,
+  "policy": "greedy"
+}
