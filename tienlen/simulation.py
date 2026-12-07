@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Mapping, Sequence
 
-from .agents import Agent, HeuristicAgent, RandomAgent
+from .agents import Agent, FirstLegalAgent, HeuristicAgent, RandomAgent
 from .game import Game
 from .models import EventKind, GameConfig
 
@@ -73,6 +73,7 @@ def evaluate(
     check_invariants: bool = False,
     neural_agent: Agent | None = None,
     neural_agents: Mapping[int, Agent] | None = None,
+    payoff_objective: str = "avoid-last",
 ) -> EvaluationReport:
     """Evaluate agent identities, rotating their seats on successive games.
 
@@ -84,13 +85,15 @@ def evaluate(
     """
     if type(num_games) is not int or num_games < 1:
         raise ValueError("num_games must be a positive integer")
+    if payoff_objective not in ("avoid-last", "first"):
+        raise ValueError("payoff_objective must be 'avoid-last' or 'first'")
     if type(seed) is not int:
         raise ValueError("seed must be an integer")
     if type(rotate_seats) is not bool:
         raise ValueError("rotate_seats must be bool")
     names = tuple(agent_names)
-    if any(name not in ("random", "heuristic", "neural") for name in names):
-        raise ValueError("agents must be 'random', 'heuristic', or 'neural'")
+    if any(name not in ("random", "heuristic", "first", "neural") for name in names):
+        raise ValueError("agents must be 'random', 'heuristic', 'first', or 'neural'")
     if neural_agent is not None and neural_agents is not None:
         raise ValueError("provide neural_agent or neural_agents, not both")
     models = dict(neural_agents or {})
@@ -99,8 +102,6 @@ def evaluate(
     expected = {i for i, name in enumerate(names) if name == "neural"}
     if set(models) != expected or any(agent is None for agent in models.values()):
         raise ValueError("neural_agents must map each neural identity index to an agent")
-    if "neural" in names and len(names) != 4:
-        raise ValueError("neural evaluation requires four players and a neural_agent")
     n = len(names)
     config = GameConfig(n, cards_per_player, check_invariants=check_invariants)
     counts = [[0] * n for _ in names]
@@ -112,6 +113,7 @@ def evaluate(
         seated_agents = [
             RandomAgent(seed + 1_000_003 * (index + 1) + 97 * identity)
             if names[identity] == "random" else
+            FirstLegalAgent() if names[identity] == "first" else
             models[identity] if names[identity] == "neural" else HeuristicAgent()
             for identity in identities
         ]
@@ -120,7 +122,8 @@ def evaluate(
         for placement, seat in enumerate(result.finish_order):
             identity = identities[seat]
             counts[identity][placement] += 1
-            payoffs[identity] += result.payoffs[seat]
+            payoffs[identity] += ((1.0 if placement == 0 else -0.33)
+                                 if payoff_objective == "first" else result.payoffs[seat])
     stats = tuple(
         AgentStats(
             label=f"{name}_{identity}", games=num_games,

@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from .agents import HeuristicAgent, RandomAgent
+from .agents import FirstLegalAgent, HeuristicAgent, RandomAgent
 from .cards import format_cards
 from .game import Game
 from .models import GameConfig
@@ -19,7 +19,8 @@ def main(argv: list[str] | None = None) -> int:
         command = commands.add_parser(name)
         command.add_argument("--players", type=int, choices=(2, 3, 4), default=2)
         command.add_argument("--cards-per-player", type=int, default=13)
-        command.add_argument("--agents", nargs="+", choices=("random", "heuristic", "neural"))
+        command.add_argument("--agents", nargs="+", choices=("random", "heuristic", "first", "neural", "human")
+                             if name == "play" else ("random", "heuristic", "first", "neural"))
         checkpoints = command.add_mutually_exclusive_group()
         checkpoints.add_argument("--checkpoint", type=Path, help="trained checkpoint shared by neural seats")
         checkpoints.add_argument("--checkpoints", type=Path, nargs="+",
@@ -32,18 +33,22 @@ def main(argv: list[str] | None = None) -> int:
     evaluation = commands.choices["evaluate"]
     evaluation.add_argument("--games", type=int, default=100)
     evaluation.add_argument("--no-rotate", action="store_true")
+    evaluation.add_argument("--payoff-objective", choices=("avoid-last", "first"),
+                            help="score all agents consistently; defaults to first if any checkpoint targets first")
     evaluation.add_argument("--json", type=Path, help="write machine-readable evaluation results")
     args = parser.parse_args(argv)
     names = args.agents or ["heuristic"] + ["random"] * (args.players - 1)
     if len(names) != args.players:
         parser.error("--agents must contain exactly one name per player")
+    if names.count("human") > 1:
+        parser.error("only one human seat is supported on a shared terminal")
+    if "human" in names and args.show_hands:
+        parser.error("--show-hands is for automated debugging and cannot be used with human play")
     if "neural" in names:
         if args.checkpoint is None and args.checkpoints is None:
             parser.error("neural agents require --checkpoint PATH or --checkpoints PATH ...")
         if args.checkpoints is not None and len(args.checkpoints) != names.count("neural"):
             parser.error("--checkpoints must contain one path per neural entry in --agents")
-        if args.players != 4:
-            parser.error("neural agents require --players 4")
     elif args.checkpoint is not None or args.checkpoints is not None:
         parser.error("--checkpoint requires at least one neural agent in --agents")
     try:
@@ -72,9 +77,12 @@ def main(argv: list[str] | None = None) -> int:
                 metadata[f"neural_{identity}"] = {
                     "checkpoint": str(path), "training_episodes": checkpoint["episode"],
                     "training_seed": checkpoint["config"]["seed"],
+                    "training_objective": checkpoint["config"].get("objective", "avoid-last"),
                 }
                 print(f"neural_{identity}: {path}")
         if args.command == "evaluate":
+            payoff_objective = args.payoff_objective or (
+                "first" if any(m["training_objective"] == "first" for m in metadata.values()) else "avoid-last")
             for label, info in metadata.items():
                 training_start = info["training_seed"]
                 if args.seed < training_start + info["training_episodes"] and args.seed + args.games > training_start:
@@ -82,7 +90,9 @@ def main(argv: list[str] | None = None) -> int:
             report = evaluate(names, num_games=args.games, seed=args.seed,
                               cards_per_player=args.cards_per_player,
                               rotate_seats=not args.no_rotate, check_invariants=args.check,
-                              neural_agents=neural_agents)
+                              neural_agents=neural_agents, payoff_objective=payoff_objective)
+            if payoff_objective == "first":
+                print("Payoff for all agents: +1 first, -0.33 otherwise.")
             print(f"{report.games} independent hands; {report.num_players} players; seed={report.seed}")
             print(f"Seat rotation: {report.rotate_seats}; mean decisions: {report.mean_decisions:.1f}")
             print(f"{'Agent':<16} {'First':>8} {'Avoid last':>12} {'Mean place':>12} {'Payoff':>9}")
@@ -91,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                       f"{stat.mean_placement:>12.3f} {stat.mean_payoff:>9.3f}")
             if args.json is not None:
                 data = asdict(report)
+                data["payoff_objective"] = payoff_objective
                 if metadata:
                     data.update(neural_checkpoints=metadata, policy="greedy")
                     if args.checkpoint is not None:
@@ -98,15 +109,28 @@ def main(argv: list[str] | None = None) -> int:
                                     training_episodes=next(iter(metadata.values()))["training_episodes"])
                 args.json.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         else:
+            if "human" in names:
+                from .human import HumanAgent, QuitGame, run_interactive
+                print("Human game: enter a numbered legal move; q or Ctrl+C quits.")
+                print("Seats: " + ", ".join(f"{i}: {name}" for i, name in enumerate(names)))
             game = Game(config, seed=args.seed)
             if args.show_hands:
                 for seat, hand in enumerate(game.snapshot().hands):
                     print(f"Seat {seat} ({names[seat]}): {format_cards(hand)}")
-            agents = [neural_agents[seat] if name == "neural" else
+            agents = [HumanAgent() if name == "human" else
+                      FirstLegalAgent() if name == "first" else
+                      neural_agents[seat] if name == "neural" else
                       HeuristicAgent() if name == "heuristic" else RandomAgent(args.seed + 100 + seat)
                       for seat, name in enumerate(names)]
-            result = run_game(game, agents)
-            if args.trace:
+            if "human" in names:
+                try:
+                    result = run_interactive(game, agents)
+                except (QuitGame, KeyboardInterrupt):
+                    print("\nGame cancelled; no final result recorded.")
+                    return 0
+            else:
+                result = run_game(game, agents)
+            if args.trace and "human" not in names:
                 for event in game.history:
                     print(f"pile={event.pile_index} seat={event.player_id} "
                           f"phase={event.phase.value} {event.kind.value} {format_cards(event.cards)}".rstrip())

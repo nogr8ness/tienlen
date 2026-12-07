@@ -137,6 +137,23 @@ Malformed cards/configurations/combinations raise `ValueError`.
 
 ### Opponents
 
+`FirstLegalAgent()` (`first` in the CLI) always selects the first legal action,
+exactly like entering `1` at every human prompt, including bomb windows. It does
+not score moves or guarantee the strategically worst choice. It follows the
+existing legal-action ordering without changing any rules.
+
+```bash
+python -m tienlen play --players 2 --agents human first
+python -m tienlen evaluate --players 4 --agents neural first first first --checkpoint runs/mc_seed42/latest.pt --games 1000 --seed 1000000
+python -m tienlen.rl train --opponents first --episodes 10000 --seed 60000 --output runs/first_seed60000
+```
+
+Training with `--opponents first` creates a new model facing three first-action
+opponents. Use a new output directory; resume preserves the checkpoint's original
+opponent setting. The default training lineup and the nine-matchup RL evaluation
+suite are unchanged. Evaluate the new model against the other baselines as well:
+success against one predictable strategy does not guarantee general strength.
+
 `RandomAgent(seed)` samples uniformly over its legal actions. Its private RNG
 does not alter the simulator's dealing RNG or Python's global RNG.
 
@@ -169,6 +186,96 @@ state. Do not give `snapshot()` or the Game object to your learning agent.
 
 ## Neural policy and Monte Carlo training
 
+### Training to finish first
+
+The default objective remains `--objective avoid-last` (+1 for avoiding last,
+-3 for last in four-player games). To instead maximize first-place probability,
+use `--objective first`: new learners receive +1 for first and -0.33 otherwise.
+First-objective evaluation scores every candidate with these rewards, so
+`mean_payoff = 1.33 * first_place_rate - 0.33`. The ordinary evaluation CLI
+automatically uses this scoring if any checkpoint targets first, and supports
+`--payoff-objective first` or `--payoff-objective avoid-last` to override it.
+The selected convention is recorded as `payoff_objective` in evaluation JSON.
+The simulator's underlying payoffs and `play` payoff output are unchanged.
+Exactly -0.33 is used, not -1/3: four-player rewards sum to +0.01.
+
+```bash
+python -m tienlen.rl train --objective first --opponents pool --opponent-checkpoint runs/mc_seed10000/latest.pt --episodes 10000 --seed 100000 --output runs/first_place_model
+python -m tienlen.rl evaluate runs/first_place_model/latest.pt --games 1000 --seed 2000000 --json runs/first_place_model/evaluation.json
+```
+
+Checkpoints save the objective, and logs record both first-place and last-place
+outcomes. Resume always restores the saved objective (old checkpoints default to
+avoid-last), regardless of the command-line objective. Start a new run in a new
+directory to compare objectives; changing `--objective` on resume does not switch it.
+Older first-objective checkpoints without a saved `nonfirst_reward` retain their
+original +1/0 training reward on resume. New runs save -0.33 explicitly. Both can
+be evaluated with the new +1/-0.33 scoring without modifying their learned weights.
+
+```bash
+python -m tienlen.rl train --resume runs/first_place_model/latest.pt --episodes 10000 --output runs/first_place_model
+```
+
+### Randomized opponent pools and lineups
+
+Use `pool` to independently sample each of three opponent seats from random,
+heuristic, and first-action strategies each game. The learner rotates seats;
+opponent types and their clockwise order vary reproducibly. Repeated types are
+allowed, so games can have either mixed or homogeneous opponents. This is random
+sampling, not an exactly balanced schedule.
+
+```bash
+python -m tienlen.rl train --opponents pool --episodes 10000 --seed 80000 --output runs/pool_seed80000
+```
+
+To include an existing neural policy as a fourth equally likely opponent type:
+
+```bash
+python -m tienlen.rl train --opponents pool --opponent-checkpoint runs/mc_seed10000/latest.pt --episodes 10000 --seed 80000 --output runs/pool_neural_seed80000
+```
+
+The opponent uses greedy actions and frozen weights; only the new learner trains.
+Each opponent slot has a 25% chance of selecting it, so a game can have zero to
+three neural opponents. Its weights are embedded in the new training checkpoints,
+making resume independent of changes to or removal of the source file. Pool runs
+record the actual seat lineup in each `training.jsonl` entry.
+
+```bash
+python -m tienlen.rl train --resume runs/pool_neural_seed80000/latest.pt --episodes 10000 --output runs/pool_neural_seed80000
+```
+
+Resume restores the saved pool; do not pass `--opponent-checkpoint` on resume.
+Existing `mixed` behavior (two heuristic opponents and one random), old checkpoints,
+and the nine-matchup evaluation suite are unchanged. Evaluate new models using
+the existing evaluation commands on held-out deals. When a pretrained opponent
+is included, choose test seeds outside both models' training ranges; the existing
+evaluation overlap check checks the candidate's range, not its opponent's history.
+ 
+### Play against the agents in your terminal
+
+Use `human` in one seat to choose moves yourself:
+
+```bash
+python -m tienlen play --players 2 --agents human heuristic --check
+python -m tienlen play --players 2 --agents human random --check
+python -m tienlen play --players 2 --agents human neural --checkpoint runs/mc_seed42/latest.pt --check
+python -m tienlen play --players 4 --agents human neural heuristic random --checkpoint runs/mc_seed42/latest.pt --check
+```
+
+The terminal shows your hand, the table, public card counts, and numbered legal
+actions. Enter a move number and press Enter. Invalid entries prompt again.
+Enter `q` (or press Ctrl+C) to cancel without recording a completed result.
+Bomb windows prompt separately: declining a bomb is different from passing.
+All public events print as play proceeds, including after you finish your hand;
+`--trace` is unnecessary and does not duplicate the event log in human mode.
+
+One human is supported per terminal; opponents' hands remain hidden.
+`--show-hands` is rejected for human games. `human` is available only in `play`,
+not automated `evaluate`. Existing automated commands, training, and simulation
+APIs continue to work as before. For a different deal, supply a different `--seed`.
+
+### Using saved neural policies
+
 The original `play` and `evaluate` commands also accept `neural` in `--agents`:
 
 ```bash
@@ -177,14 +284,28 @@ python -m tienlen evaluate --players 4 --agents neural heuristic random random -
 ```
 
 These commands load the checkpoint once and choose the highest-scoring legal
-action, without training. Neural agents require four players and the optional
-PyTorch dependency. All `neural` seats share the supplied checkpoint. Existing
+action, without training. Neural agents support two to four players and require
+the optional PyTorch dependency. All `neural` seats share the supplied checkpoint. Existing
 options such as `--show-hands`, `--check`, and evaluation's `--no-rotate` still
 work. `--trace` prints the complete public event history after the game finishes.
 Evaluation rejects deal seeds overlapping training; use a fresh seed range.
 The original `evaluate` command evaluates your specified lineup and reports each
 agent's results; `tienlen.rl evaluate` runs the nine-matchup comparison suite.
 Baseline-only commands still work without PyTorch or a checkpoint.
+
+You can also use an existing four-player checkpoint in a two-player duel:
+
+```bash
+python -m tienlen play --players 2 --agents neural heuristic --checkpoint runs/mc_seed42/latest.pt --seed 400000 --trace
+python -m tienlen evaluate --players 2 --agents neural heuristic --checkpoint runs/mc_seed42/latest.pt --games 1500 --seed 400000 --json duel_results.json
+```
+
+For two/three-player games, the encoder fills unused player slots with zeros,
+keeping the same network dimensions and checkpoint format. Four-player features
+are unchanged. This transfers the existing policy to a different player count;
+it does not retrain it or guarantee comparable strength. In a duel, first-place
+and avoid-last rates are identical, with winner/loser rewards of +1/-1.
+`tienlen.rl train` and its nine-matchup evaluation remain four-player workflows.
 
 To compare separately trained models, use `--checkpoints` with one path for each
 `neural` entry in `--agents`, in the same order (omit paths for baseline agents):

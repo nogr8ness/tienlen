@@ -174,7 +174,6 @@ class CLITests(unittest.TestCase):
             for arguments, message in (
                 (["--players", "4", "--agents", "neural", "random", "random", "random"],
                  "require --checkpoint"),
-                (["--agents", "neural", "random", "--checkpoint", "missing.pt"], "require --players 4"),
                 (["--checkpoint", "missing.pt"], "requires at least one neural"),
                 (["--players", "4", "--agents", "neural", "neural", "random", "random",
                   "--checkpoints", "one.pt"], "one path per neural"),

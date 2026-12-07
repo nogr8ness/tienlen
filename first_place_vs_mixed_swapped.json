@@ -1,0 +1,82 @@
+{
+  "seed": 3000000,
+  "num_players": 4,
+  "cards_per_player": 13,
+  "games": 1500,
+  "rotate_seats": true,
+  "mean_decisions": 71.632,
+  "agents": [
+    {
+      "label": "neural_0",
+      "games": 1500,
+      "first_place_rate": 0.31533333333333335,
+      "avoid_last_rate": 0.8366666666666667,
+      "mean_placement": 2.235333333333333,
+      "mean_payoff": 0.08939333333333388,
+      "placement_counts": [
+        473,
+        446,
+        336,
+        245
+      ]
+    },
+    {
+      "label": "heuristic_1",
+      "games": 1500,
+      "first_place_rate": 0.25533333333333336,
+      "avoid_last_rate": 0.7013333333333334,
+      "mean_placement": 2.5973333333333333,
+      "mean_payoff": 0.009593333333333284,
+      "placement_counts": [
+        383,
+        286,
+        383,
+        448
+      ]
+    },
+    {
+      "label": "neural_2",
+      "games": 1500,
+      "first_place_rate": 0.2613333333333333,
+      "avoid_last_rate": 0.7713333333333333,
+      "mean_placement": 2.436,
+      "mean_payoff": 0.01757333333333366,
+      "placement_counts": [
+        392,
+        405,
+        360,
+        343
+      ]
+    },
+    {
+      "label": "first_3",
+      "games": 1500,
+      "first_place_rate": 0.168,
+      "avoid_last_rate": 0.6906666666666667,
+      "mean_placement": 2.731333333333333,
+      "mean_payoff": -0.10656000000000085,
+      "placement_counts": [
+        252,
+        363,
+        421,
+        464
+      ]
+    }
+  ],
+  "payoff_objective": "first",
+  "neural_checkpoints": {
+    "neural_0": {
+      "checkpoint": "runs\\mixed_model\\latest.pt",
+      "training_episodes": 10000,
+      "training_seed": 80000,
+      "training_objective": "avoid-last"
+    },
+    "neural_2": {
+      "checkpoint": "runs\\first_place_model\\latest.pt",
+      "training_episodes": 10000,
+      "training_seed": 100000,
+      "training_objective": "first"
+    }
+  },
+  "policy": "greedy"
+}

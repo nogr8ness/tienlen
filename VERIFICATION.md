@@ -1,5 +1,20 @@
 # Verification
 
+## Terminal human-player add-on (December 6, 2026)
+
+`python -m unittest discover -v` passed all **74 tests**, including five new
+human-interface tests. These cover invalid input, private-hand isolation,
+bomb declines versus passes, quitting/EOF/interrupts, complete CLI games, and
+identical automated results with and without the public-event display wrapper.
+The existing rules, simulation, neural evaluation, and checkpoint-resume tests
+also passed. A scripted human-versus-neural CLI game using the existing
+`runs/mc_seed42/latest.pt` checkpoint completed with invariants enabled.
+
+The add-on changes CLI dispatch and adds `tienlen/human.py`; the game rules,
+automated runner, baseline strategies, neural encoder, and training code are
+unchanged by this addition. Human games support one human seat and reject
+privileged `--show-hands`; automated evaluation does not accept human players.
+
 Verified December 1, 2026 using Python 3.12.16. The project requires Python
 3.10+ but was not separately executed on every supported interpreter version.
 

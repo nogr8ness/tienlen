@@ -17,14 +17,18 @@ def _cards(cards):
 def encode_actions(observation):
     """Use only public facts and own cards; seats are relative to the observer."""
     o = observation
-    if len(o.hand_sizes) != 4 or o.player_id != o.current_player or not o.legal_actions:
-        raise ValueError("policy requires an acting four-player observation")
-    seats = [(o.player_id + offset) % 4 for offset in range(4)]
+    n = len(o.hand_sizes)
+    if not 2 <= n <= 4 or o.player_id != o.current_player or not o.legal_actions:
+        raise ValueError("policy requires an acting two-to-four-player observation")
+    seats = [(o.player_id + offset) % n for offset in range(n)]
     state = _cards(o.hand) + _cards(o.played_cards)
     state += _cards(o.table.cards if o.table else ())
     for seat in seats:
         state += [o.hand_sizes[seat] / 13, float(seat in o.active_players),
                   float(seat in o.passed_players), float(seat == o.table_owner)]
+    # Keep checkpoint dimensions and four-player features unchanged. Missing
+    # clockwise seats have zero cards and no active/passed/table-owner flags.
+    state += [0.0] * (4 * (4 - n))
     state += [float(o.phase == Phase.BOMB_RESPONSE)]
     rows = []
     for action in o.legal_actions:

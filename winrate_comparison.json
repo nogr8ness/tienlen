@@ -1,0 +1,191 @@
+{
+  "seed": 4000000,
+  "games_per_matchup": 4,
+  "policy": "greedy",
+  "payoff_objective": "first",
+  "reports": [
+    {
+      "candidate": "neural",
+      "opponents": "random",
+      "games": 4,
+      "last_place_rate": 0.0,
+      "last_place_95pct_wilson": [
+        0.0,
+        0.48990002040399916
+      ],
+      "avoid_last_rate": 1.0,
+      "first_place_rate": 0.5,
+      "mean_payoff": 0.335,
+      "placement_counts": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "mean_placement": 1.75
+    },
+    {
+      "candidate": "random",
+      "opponents": "random",
+      "games": 4,
+      "last_place_rate": 0.5,
+      "last_place_95pct_wilson": [
+        0.15003570882017148,
+        0.8499642911798285
+      ],
+      "avoid_last_rate": 0.5,
+      "first_place_rate": 0.0,
+      "mean_payoff": -0.33,
+      "placement_counts": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "mean_placement": 3.25
+    },
+    {
+      "candidate": "heuristic",
+      "opponents": "random",
+      "games": 4,
+      "last_place_rate": 0.0,
+      "last_place_95pct_wilson": [
+        0.0,
+        0.48990002040399916
+      ],
+      "avoid_last_rate": 1.0,
+      "first_place_rate": 0.5,
+      "mean_payoff": 0.335,
+      "placement_counts": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "mean_placement": 2.0
+    },
+    {
+      "candidate": "neural",
+      "opponents": "heuristic",
+      "games": 4,
+      "last_place_rate": 0.0,
+      "last_place_95pct_wilson": [
+        0.0,
+        0.48990002040399916
+      ],
+      "avoid_last_rate": 1.0,
+      "first_place_rate": 0.25,
+      "mean_payoff": 0.0025000000000000022,
+      "placement_counts": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "mean_placement": 2.25
+    },
+    {
+      "candidate": "random",
+      "opponents": "heuristic",
+      "games": 4,
+      "last_place_rate": 0.25,
+      "last_place_95pct_wilson": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "avoid_last_rate": 0.75,
+      "first_place_rate": 0.0,
+      "mean_payoff": -0.33,
+      "placement_counts": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "mean_placement": 2.75
+    },
+    {
+      "candidate": "heuristic",
+      "opponents": "heuristic",
+      "games": 4,
+      "last_place_rate": 0.75,
+      "last_place_95pct_wilson": [
+        0.3006360524426366,
+        0.9544139373553637
+      ],
+      "avoid_last_rate": 0.25,
+      "first_place_rate": 0.25,
+      "mean_payoff": 0.0025000000000000022,
+      "placement_counts": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "mean_placement": 3.25
+    },
+    {
+      "candidate": "neural",
+      "opponents": "mixed",
+      "games": 4,
+      "last_place_rate": 0.0,
+      "last_place_95pct_wilson": [
+        0.0,
+        0.48990002040399916
+      ],
+      "avoid_last_rate": 1.0,
+      "first_place_rate": 0.0,
+      "mean_payoff": -0.33,
+      "placement_counts": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "mean_placement": 3.0
+    },
+    {
+      "candidate": "random",
+      "opponents": "mixed",
+      "games": 4,
+      "last_place_rate": 0.25,
+      "last_place_95pct_wilson": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "avoid_last_rate": 0.75,
+      "first_place_rate": 0.0,
+      "mean_payoff": -0.33,
+      "placement_counts": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "mean_placement": 3.0
+    },
+    {
+      "candidate": "heuristic",
+      "opponents": "mixed",
+      "games": 4,
+      "last_place_rate": 0.0,
+      "last_place_95pct_wilson": [
+        0.0,
+        0.48990002040399916
+      ],
+      "avoid_last_rate": 1.0,
+      "first_place_rate": 0.25,
+      "mean_payoff": 0.0025000000000000022,
+      "placement_counts": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "mean_placement": 2.25
+    }
+  ],
+  "checkpoint": "runs/first_place_model/latest.pt",
+  "training_episodes": 10000,
+  "training_objective": "first"
+}

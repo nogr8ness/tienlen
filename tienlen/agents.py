@@ -19,6 +19,14 @@ def _require_decision(observation: Observation) -> None:
         raise ValueError("agent needs a live observation for the acting player")
 
 
+class FirstLegalAgent:
+    """Always choose menu option 1; no strategic scoring or lookahead."""
+
+    def act(self, observation: Observation) -> Action:
+        _require_decision(observation)
+        return observation.legal_actions[0]
+
+
 class RandomAgent:
     """Uniform over legal actions, including PASS or DECLINE_BOMB if offered."""
 
